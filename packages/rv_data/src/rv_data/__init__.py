@@ -1,0 +1,1 @@
+"""Licensed data-source adapters."""

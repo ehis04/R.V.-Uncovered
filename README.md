@@ -10,4 +10,10 @@ See [STATUS.md](STATUS.md) for the current milestone, next tickets, and open hum
 
 ## Development
 
-Development setup and verification commands will be documented here as the M0 workspace and application skeletons are added. Project-specific contributor rules are in [AGENTS.md](AGENTS.md)..
+On Windows, run the setup script from Git Bash. It enables the repository hooks and skill links:
+
+```bash
+bash scripts/setup-agent-kit.sh
+```
+
+The Makefile, checks, and application commands are being added during M0. Project-specific contributor rules are in [AGENTS.md](AGENTS.md)..

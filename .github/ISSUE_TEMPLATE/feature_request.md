@@ -1,8 +1,6 @@
 ---
 name: Feature / change
 about: New functionality, refactor, chore or docs work
-title: "feat: "
-labels: enhancement
 ---
 
 ## Context

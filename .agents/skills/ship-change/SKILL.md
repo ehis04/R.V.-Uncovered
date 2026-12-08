@@ -12,9 +12,9 @@ AGENTS.md (Git workflow section) sets the rules for commit and branch format. Th
 1. Make sure there's an issue for the work. If there isn't, use the `create-issue` skill first, then note its number `<n>`.
 2. Sync `Development`: `git switch Development && git pull --ff-only`
 3. Create a branch linked to the issue:
-   `gh issue develop <n> --name <type>/<kebab-desc> --checkout`
-   (fallback: `git switch -c <type>/<kebab-desc>`)
-   The type matches the issue: `feat`, `fix`, `refactor`, `chore`, `docs` or `test`. Example: `feat/network-api`.
+   `gh issue develop <n> --name <type>/<ticket-id>-<kebab-desc> --checkout`
+   (fallback: `git switch -c <type>/<ticket-id>-<kebab-desc>`)
+   The type matches the issue: `feat`, `fix`, `refactor`, `chore`, `docs` or `test`. Example: `feat/m2-01-game-state`.
 
 ## Phase 2: Commit as you go
 
@@ -43,7 +43,7 @@ AGENTS.md (Git workflow section) sets the rules for commit and branch format. Th
    If the template doesn't exist, use these sections: Summary (with `Closes #<n>`) · Changes · How to test · Screenshots (UI only) · Follow-ups.
 3. `gh pr create --base Development --title "<conventional title>" --body-file <file>`
    Add `--draft` if it isn't ready for review yet.
-   The PR title **must** be a valid Conventional Commit, because squash-merging turns it into the commit message on main.
+   The PR title **must** be a valid Conventional Commit, because squash-merging turns it into the commit message on `Development`.
 4. Run the `code-review` skill on the new PR.
 
 ## Phase 5: After review
@@ -57,6 +57,6 @@ AGENTS.md (Git workflow section) sets the rules for commit and branch format. Th
 ## Never
 
 - Push or force-push to `main` or to any shared branch.
-- Skip hooks with `--no-verify`. If the commit-msg or pre-push hook rejects something, fix the message or rename the branch (`git branch -m <type>/<desc>`).
+- Skip hooks with `--no-verify`. If the commit-msg or pre-push hook rejects something, fix the message or create a branch using its required ticket-scoped name.
 - Add authorship attribution to commits, the PR title or the PR body.
 - Commit secrets. If one does get committed, stop and tell the user immediately: the secret has to be rotated, because rewriting history alone isn't enough.

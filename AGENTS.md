@@ -10,11 +10,11 @@ Stack: Python 3.12 (uv), FastAPI, DuckDB and Parquet, PostgreSQL 16 if writes ar
 
 ## Commands
 
-The commands below are the M0 targets. Keep this table aligned with tested Makefile targets as they are implemented.
+The setup command is available now. Other Makefile commands are M0 targets; keep this table aligned with tested targets as they are implemented.
 
 | Task | Command |
 |---|---|
-| Setup | `make setup` |
+| Setup | `bash scripts/setup-agent-kit.sh` (Git Bash on Windows) |
 | Checks | `make check` |
 | Tests | `make test` |
 | API | `make dev-api` |

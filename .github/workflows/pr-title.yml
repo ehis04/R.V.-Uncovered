@@ -1,5 +1,5 @@
 # Fails a PR whose title isn't a Conventional Commit. With squash merging the
-# PR title becomes the commit on main, so this guards main's history.
+# PR title becomes the commit on Development, so this guards its history.
 # Keep the types list in sync with AGENTS.md and .githooks/.
 name: PR title
 

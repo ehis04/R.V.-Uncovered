@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - Development
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report missing Python workspace
+        if: ${{ hashFiles('pyproject.toml') == '' }}
+        run: echo "No Python workspace in this branch; Python checks skipped."
+      - uses: actions/setup-python@v5
+        if: ${{ hashFiles('pyproject.toml') != '' }}
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        if: ${{ hashFiles('pyproject.toml') != '' }}
+        with:
+          enable-cache: true
+      - if: ${{ hashFiles('pyproject.toml') != '' }}
+        run: uv sync --locked
+      - if: ${{ hashFiles('pyproject.toml') != '' }}
+        run: uv run ruff format --check .
+      - if: ${{ hashFiles('pyproject.toml') != '' }}
+        run: uv run ruff check .
+      - if: ${{ hashFiles('pyproject.toml') != '' }}
+        run: uv run mypy
+      - if: ${{ hashFiles('pyproject.toml') != '' }}
+        run: uv run pytest
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report missing web workspace
+        if: ${{ hashFiles('pnpm-workspace.yaml') == '' }}
+        run: echo "No web workspace in this branch; web checks skipped."
+      - uses: pnpm/action-setup@v4
+        if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        with:
+          version: 9.0.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        run: pnpm install --frozen-lockfile
+      - if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        run: pnpm --filter @rv-uncovered/web run lint
+      - if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        run: pnpm --filter @rv-uncovered/web run typecheck
+      - if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        run: pnpm --filter @rv-uncovered/web run test
+      - if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+        run: pnpm --filter @rv-uncovered/web run build
